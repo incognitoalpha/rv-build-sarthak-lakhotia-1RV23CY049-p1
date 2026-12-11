@@ -16,12 +16,6 @@ Full list with row IDs in `ASSUMPTIONS.md`. Key calls:
 - `SF1001`'s duplicate row counts once; `SF2004`'s outcome text is normalised; `SF2005`'s blank hub becomes `UNKNOWN`.
 - Hub is taken from the latest attempt (`SF1004`, `SF1010`, `SF1025`). Payment mode changes and COD amount 0 are flagged as data notes, not used in decisions.
 
-## One thing the AI got wrong and how I caught it
-No wrong decision surfaced in the PRD acceptance checks. I checked `SF1001` (one deduplicated attempt), `SF2004` (normalised outcome), `SF2002` (attempt after delivery escalates), and `SF1017` (latest attempt is DAMAGED), along with the expected totals.
-
-## One bug I hit and how I fixed it
-No app bug surfaced while running the acceptance checks. Sorting each shipment's attempts by `attempted_at` ensures scattered rows such as `SF1017` use the actual latest attempt, DAMAGED.
-
 ## What I would do with more time
 - Make the retry limit and decision order configurable instead of constants.
 - Add unit tests for every acceptance.
